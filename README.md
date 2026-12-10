@@ -1,33 +1,35 @@
-# Google Apps Script dengan clasp
+# Google Apps Script with clasp
 
-Agent skill untuk membangun, menguji, dan merilis Google Apps Script. Cocok untuk otomasi Google Sheets, menu dan sidebar, web app dengan HTML Service, dan trigger terjadwal.
+**English** · [Bahasa Indonesia](README.id.md)
 
-## Pilih lokasi pemasangan
+An agent skill for building, testing, and deploying Google Apps Script projects. Use it for Google Sheets automation, custom menus and sidebars, HTML Service web apps, and scheduled triggers.
 
-Gunakan **proyek** agar skill tersedia di satu repo atau **global** agar tersedia lintas proyek untuk akun lokal Anda. Pilih satu lokasi per agent. Jalur pada tabel adalah folder induk. Di dalamnya, nama folder skill tetap `clasp-google-apps-script`.
+## Choose an installation location
 
-| Agent | Proyek (dari root repo) | Global |
+Install at **project scope** to use the skill in one repo, or at **global scope** to use it across projects under your local account. Choose one location per agent. Each path below is a parent directory. The skill folder inside it is named `clasp-google-apps-script`.
+
+| Agent | Project (relative to repo root) | Global |
 | --- | --- | --- |
 | Codex | `.agents/skills` | `$HOME/.agents/skills` |
 | Claude Code | `.claude/skills` | `$HOME/.claude/skills` |
 | OpenCode | `.opencode/skills` | `$HOME/.config/opencode/skills` |
 | Oh My Pi (`omp`, `.omp`) | `.omp/skills` | `$HOME/.omp/agent/skills` |
 
-Jika Codex dan OpenCode dipakai pada proyek yang sama, OpenCode juga bisa membaca salinan di `.agents/skills`.
+If you use Codex and OpenCode in the same project, OpenCode can also read the copy in `.agents/skills`.
 
-## Instalasi manual
+## Install manually
 
-Jalankan dari root proyek dengan Bash dan Git. Ganti nilai `skill_base` sesuai tabel. Untuk pemasangan global Claude Code, misalnya, gunakan `skill_base="$HOME/.claude/skills"`.
+Run this from your project root with Bash and Git. Set `skill_base` to the path from the table. For a global Claude Code install, use `skill_base="$HOME/.claude/skills"`.
 
 ```bash
 (
   set -eu
 
-  skill_base=".agents/skills" # Codex, cakupan proyek
+  skill_base=".agents/skills" # Codex, project scope
   skill_target="$skill_base/clasp-google-apps-script"
 
   if [ -e "$skill_target" ] || [ -L "$skill_target" ]; then
-    printf 'Folder skill sudah ada: %s\n' "$skill_target" >&2
+    printf 'Skill folder already exists: %s\n' "$skill_target" >&2
     exit 1
   fi
 
@@ -41,52 +43,52 @@ Jalankan dari root proyek dengan Bash dan Git. Ganti nilai `skill_base` sesuai t
   test -f "$skill_target/SKILL.md"
   test -f "$skill_target/references/clasp-workflow.md"
   test -f "$skill_target/references/gas-runtime.md"
-  printf 'Skill terpasang di %s\n' "$skill_target"
+  printf 'Skill installed at %s\n' "$skill_target"
 )
 ```
 
-Jika memasang tanpa terminal, unduh ZIP dari menu **Code → Download ZIP**. Dari folder hasil ekstraksi, salin `SKILL.md`, `references/`, `agents/`, dan `LICENSE` ke folder `<lokasi-dari-tabel>/clasp-google-apps-script/`. Pastikan `SKILL.md` berada langsung di folder tersebut.
+For a graphical installation, choose **Code → Download ZIP** on GitHub and extract the archive. Copy `SKILL.md`, `references/`, `agents/`, and `LICENSE` into `<path-from-table>/clasp-google-apps-script/`. Make sure `SKILL.md` is directly inside that folder.
 
-## Instalasi lewat prompt agent
+## Install with an agent prompt
 
-Buka agent di root proyek yang akan memakai skill. Salin prompt ini. Ubah kata **proyek** ke **global** bila ingin memasangnya untuk semua proyek.
+Open the agent in the root of the project that will use the skill. Paste the prompt below. Change **project scope** to **global scope** to install it across projects.
 
 ```text
-Pasang skill clasp-google-apps-script dari https://github.com/vfh-tech/SKILLS-clasp-google-apps-script untuk cakupan proyek di agent yang sedang saya gunakan. Kerjakan pemasangannya di filesystem.
+Install the clasp-google-apps-script skill from https://github.com/vfh-tech/SKILLS-clasp-google-apps-script at project scope for the agent I am currently using. Perform the installation on the filesystem.
 
-Gunakan folder induk sesuai agent. Untuk Codex gunakan .agents/skills (global: $HOME/.agents/skills). Untuk Claude Code gunakan .claude/skills (global: $HOME/.claude/skills). Untuk OpenCode gunakan .opencode/skills (global: $HOME/.config/opencode/skills). Untuk Oh My Pi (omp) gunakan .omp/skills (global: $HOME/.omp/agent/skills). Jika agent tidak dapat dikenali, minta saya pilih.
+Choose the parent directory for this agent. For Codex use .agents/skills (global: $HOME/.agents/skills). For Claude Code use .claude/skills (global: $HOME/.claude/skills). For OpenCode use .opencode/skills (global: $HOME/.config/opencode/skills). For Oh My Pi (omp) use .omp/skills (global: $HOME/.omp/agent/skills). If you cannot identify the agent, ask me to choose.
 
-Ambil repo ke folder sementara. Salin SKILL.md, references/, agents/, dan LICENSE ke subfolder clasp-google-apps-script pada lokasi yang dipilih. Pertahankan struktur berkas dan jangan timpa instalasi sebelumnya tanpa persetujuan saya. Verifikasi nama di frontmatter serta kedua file di references/, lalu laporkan path akhir. Cukup pasang skill. Login Google, pemasangan clasp, dan deployment dilakukan ketika diperlukan oleh proyek GAS.
+Clone the repo into a temporary directory. Copy SKILL.md, references/, agents/, and LICENSE into a clasp-google-apps-script subfolder in the selected location. Keep the file structure and ask before overwriting an existing installation. Verify the name in the frontmatter and both files in references/, then report the final path. Limit this task to installing the skill. Google sign-in, clasp installation, and deployment can wait until the Apps Script project needs them.
 ```
 
-## Coba skill
+## Try the skill
 
-Jika skill belum terlihat di sesi aktif, buka sesi baru dari root proyek.
+If the skill does not show up in your current session, open a new session from the project root.
 
-| Agent | Contoh panggilan |
+| Agent | Example invocation |
 | --- | --- |
-| Codex | `Gunakan $clasp-google-apps-script untuk menyiapkan otomasi Google Sheets.` |
-| Claude Code | `/clasp-google-apps-script Siapkan otomasi Google Sheets.` |
-| OpenCode | `Muat skill clasp-google-apps-script, lalu siapkan otomasi Google Sheets.` |
-| Oh My Pi | `/skill:clasp-google-apps-script Siapkan otomasi Google Sheets.` jika perintah skill diaktifkan. Jika tidak, minta agent membaca `skill://clasp-google-apps-script`. |
+| Codex | `Use $clasp-google-apps-script to set up Google Sheets automation.` |
+| Claude Code | `/clasp-google-apps-script Set up Google Sheets automation.` |
+| OpenCode | `Load the clasp-google-apps-script skill, then set up Google Sheets automation.` |
+| Oh My Pi | `/skill:clasp-google-apps-script Set up Google Sheets automation.` when skill commands are enabled. Otherwise, ask the agent to read `skill://clasp-google-apps-script`. |
 
-Contoh tugas setelah skill terbaca.
+Try this task once the agent can load the skill.
 
-> Buat otomasi stok di Google Sheets. Baca stok di kolom F dan batas minimum di kolom J pada tab `STOK`. Uji dengan salinan spreadsheet dan cegah notifikasi ganda saat trigger berjalan ulang.
+> Build an inventory automation in Google Sheets. Read stock quantities from column F and minimum quantities from column J on the `STOK` tab. Test with a copy of the spreadsheet and prevent duplicate notifications when the trigger runs again.
 
-## Isi repo
+## Repository contents
 
-| File | Isi |
+| File | Contents |
 | --- | --- |
-| [SKILL.md](SKILL.md) | Instruksi utama untuk agent, dari pemilihan target sampai verifikasi rilis. |
-| [Alur clasp](references/clasp-workflow.md) | Contoh perintah v3.5.0, OAuth, sinkronisasi proyek, deployment, dan rollback. |
-| [Pola GAS](references/gas-runtime.md) | Manifest, otorisasi web app, operasi Sheets, trigger, dan pengujian runtime. |
+| [SKILL.md](SKILL.md) | Main instructions for the agent, from selecting the target to verifying the release. |
+| [clasp workflow](references/clasp-workflow.md) | v3.5.0 command examples, OAuth, project synchronization, deployment, and rollback. |
+| [Apps Script patterns](references/gas-runtime.md) | Manifests, web app authorization, Sheets operations, triggers, and runtime testing. |
 
-Contoh perintah menggunakan `@google/clasp` v3.5.0. Penggunaan CLI memerlukan Node.js yang kompatibel. Sinkronisasi dan deployment memerlukan akses yang sesuai ke proyek Apps Script.
+Command examples use `@google/clasp` v3.5.0. Running the CLI requires a compatible Node.js version. Synchronization and deployment require appropriate access to the Apps Script project. The skill instructions and technical references are written in Indonesian.
 
-- [Dokumentasi clasp](https://github.com/google/clasp)
-- [Panduan penggunaan skill di Codex](https://learn.chatgpt.com/docs/build-skills)
-- [Skill di Claude Code](https://code.claude.com/docs/en/skills)
-- [Skill di OpenCode](https://opencode.ai/docs/skills)
-- [Penemuan skill di Oh My Pi](https://github.com/can1357/oh-my-pi/blob/main/docs/config-usage.md)
-- [Lisensi](LICENSE)
+- [clasp documentation](https://github.com/google/clasp)
+- [Codex skills](https://learn.chatgpt.com/docs/build-skills)
+- [Claude Code skills](https://code.claude.com/docs/en/skills)
+- [OpenCode skills](https://opencode.ai/docs/skills)
+- [Oh My Pi skill discovery](https://github.com/can1357/oh-my-pi/blob/main/docs/config-usage.md)
+- [License](LICENSE)
