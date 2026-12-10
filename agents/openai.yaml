@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Apps Script dengan clasp"
+  short_description: "Bangun, uji, dan rilis Google Apps Script"
+  default_prompt: "Gunakan $clasp-google-apps-script untuk membangun dan menguji aplikasi Google Apps Script dengan clasp."
